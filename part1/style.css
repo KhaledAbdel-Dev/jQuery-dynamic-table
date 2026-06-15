@@ -1,0 +1,157 @@
+/*
+  COMP 4610 GUI I - HW4 Part 1: jQuery Validation Plugin
+  Author:  Khaled Abdelrahman
+  Email:   khaled_abdelrahman@student.uml.edu
+
+  Styles for the page, the input form, the validation messages, and the table.
+  The error styling near the middle (.field-error and .input-invalid) is what
+  the jQuery Validation plugin uses, via the errorPlacement / highlight options
+  in script.js. The sticky-header rules near the bottom keep the top row and
+  first column fixed while the table is scrolled.
+*/
+
+/* ---------- Page basics ---------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 20px;
+  background-color: #f5f6f8;
+  color: #222;
+}
+
+h1 {
+  color: #2c3e50;
+  border-bottom: 3px solid #2c3e50;
+  padding-bottom: 8px;
+}
+
+/* ---------- Form ---------- */
+form fieldset {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  max-width: 360px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: bold;
+  color: #2c3e50;
+  padding: 0 6px;
+}
+
+.hint {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Each label + input pair sits on its own line */
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  background-color: #2c3e50;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #1a252f;
+}
+
+/* ---------- Validation messages (placed by the plugin, no popups) ---------- */
+/* One message per field, shown directly under that field's input box. */
+.field-error {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+/* Red outline on an input while its value is invalid. */
+.field input.input-invalid {
+  border-color: #c0392b;
+  background-color: #fdecea;
+}
+
+/* ---------- Scrollable table container ---------- */
+.table-container {
+  margin-top: 16px;
+  max-width: 100%;        /* never wider than the screen */
+  max-height: 70vh;       /* tall tables scroll instead of growing forever */
+  overflow: auto;         /* show scrollbars when the table is too big */
+  border: 1px solid #ccc;
+}
+
+/* ---------- Table ---------- */
+table {
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;     /* keep numbers on one line */
+}
+
+/* Plain product cells */
+td {
+  background-color: #ffffff;
+}
+
+/* Alternating row colors for readability (the :nth-child hint from HW3). */
+tbody tr:nth-child(even) td {
+  background-color: #eef1f5;
+}
+
+/* Header cells (top row and left column) */
+th {
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ---------- Sticky headers ---------- */
+/* Top row stays put when scrolling down */
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* First column stays put when scrolling right */
+th.row-header {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+/* The top-left corner cell must stay fixed in BOTH directions, so it needs a
+   higher z-index than the other headers. */
+th.corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background-color: #1a252f;
+}

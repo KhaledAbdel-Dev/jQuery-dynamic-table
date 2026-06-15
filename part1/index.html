@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  COMP 4610 GUI I - HW4 Part 1: jQuery Validation Plugin
+  Author:  Khaled Abdelrahman
+  Email:   khaled_abdelrahman@student.uml.edu
+  Date:    6/15/26
+
+  This is HW3's dynamic multiplication table, upgraded so that ALL of the form
+  validation is now done with the jQuery Validation plugin instead of the
+  hand-written checks from HW3. The plugin watches the fields as the user types,
+  shows precise error messages right beside the field that is wrong, and refuses
+  to (re)build the table until every value is valid -- so the page never reloads
+  on a bad entry.
+
+  Libraries are loaded from CDNs (see the <script> tags at the bottom):
+    - jQuery 3.7.1
+    - jQuery Validation plugin 1.19.5
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Multiplication Table - HW4 Part 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Dynamic Multiplication Table</h1>
+
+  <!--
+    The jQuery Validation plugin needs every input to have a NAME attribute
+    (it keys its rules and messages off the name), so each input now has both
+    an id (used by our table-building code) and a name (used by the plugin).
+
+    The button is now type="submit". The plugin intercepts the submit event,
+    runs the validation, and only calls our submitHandler (which builds the
+    table) when everything passes. submitHandler returns false, so the form
+    never actually submits and the page never reloads.
+  -->
+  <form id="rangeForm" novalidate>
+    <fieldset>
+      <legend>Please enter the table ranges</legend>
+
+      <p class="hint">Values must be whole numbers between -50 and 50.</p>
+
+      <div class="field">
+        <label for="minCol">Minimum Column Value</label>
+        <input type="number" id="minCol" name="minCol" value="1">
+      </div>
+
+      <div class="field">
+        <label for="maxCol">Maximum Column Value</label>
+        <input type="number" id="maxCol" name="maxCol" value="5">
+      </div>
+
+      <div class="field">
+        <label for="minRow">Minimum Row Value</label>
+        <input type="number" id="minRow" name="minRow" value="5">
+      </div>
+
+      <div class="field">
+        <label for="maxRow">Maximum Row Value</label>
+        <input type="number" id="maxRow" name="maxRow" value="8">
+      </div>
+
+      <button type="submit" id="generateButton">Generate Table</button>
+    </fieldset>
+  </form>
+
+  <!--
+    The table is placed inside this scrollable container so that a large table
+    can be scrolled instead of breaking the page layout. The top row and the
+    first column stay fixed while scrolling (done with CSS in style.css).
+  -->
+  <div id="tableContainer" class="table-container"></div>
+
+  <!-- Libraries first, then our own code. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
